@@ -3,7 +3,7 @@
 An animated, responsive single-page developer portfolio. Designed in **Claude Design**
 and exported as a self-contained static site.
 
-**Live site:** http://132.226.187.165/ (hosted on Oracle Cloud)
+**Live site:** https://ranjithkumar.duckdns.org/ (hosted on Oracle Cloud, HTTPS via Let's Encrypt)
 
 ## Sections
 
