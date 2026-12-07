@@ -773,9 +773,18 @@ class Component extends DCLogic {
     this.setState({ submitted: true });
     const bad = Object.keys(e);
     if (bad.length) { const el = document.getElementById('f-' + bad[0]); if (el) el.focus(); return; }
-    // PLACEHOLDER: connect a real form backend here (Formspree, EmailJS, or your own API)
+    // Send the message to Formspree, then show the success screen.
     this.setState({ status: 'sending' });
-    setTimeout(() => this.setState({ status: 'sent' }), 1600);
+    var f = this.state.form;
+    var to = (window.PORTFOLIO && window.PORTFOLIO.meta && window.PORTFOLIO.meta.email) || '';
+    fetch('https://formspree.io/f/mjyrkydn', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: f.name, email: f.email, subject: f.subject, message: f.message, _replyto: f.email, _subject: 'Portfolio contact: ' + (f.subject || '(no subject)') })
+    }).then((r) => {
+      if (r.ok) { this.setState({ status: 'sent' }); }
+      else { this.setState({ status: 'idle' }); alert('Sorry, your message could not be sent right now. Please email me directly at ' + to + '.'); }
+    }).catch(() => { this.setState({ status: 'idle' }); alert('Sorry, your message could not be sent (network error). Please email me directly at ' + to + '.'); });
   };
 
   renderVals() {
