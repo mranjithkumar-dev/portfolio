@@ -1,0 +1,10 @@
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp
+.vscode/
+
+# Secrets / keys — never commit
+.secrets
+*.key
+*.pem

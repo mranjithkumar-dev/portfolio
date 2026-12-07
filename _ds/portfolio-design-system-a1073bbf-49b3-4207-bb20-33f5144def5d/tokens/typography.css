@@ -1,0 +1,41 @@
+:root{
+--font-display:'Inter Tight','Inter',system-ui,sans-serif;
+--font-body:'Inter',system-ui,sans-serif;
+--font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+--fs-hero:72px;      /* "Frontend Developer" ≈ 60px at 1090 frame → scaled to 1440 */
+--fs-h1:56px;
+--fs-h2:40px;
+--fs-h3:24px;
+--fs-h4:18px;
+--fs-lead:18px;
+--fs-body:16px;
+--fs-sm:14px;
+--fs-xs:12px;
+--fs-eyebrow:11px;
+
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-semibold:600; /* @kind font */
+--fw-bold:700; /* @kind font */
+--fw-black:800; /* @kind font */
+
+--lh-tight:1.02; /* @kind font */
+--lh-snug:1.2; /* @kind font */
+--lh-body:1.65; /* @kind font */
+
+--ls-display:-0.035em; /* @kind font */
+--ls-heading:-0.02em; /* @kind font */
+--ls-body:0; /* @kind font */
+--ls-eyebrow:0.16em; /* @kind font */
+
+/* Semantic */
+--type-hero:var(--fw-black) var(--fs-hero)/var(--lh-tight) var(--font-display);
+--type-h1:var(--fw-black) var(--fs-h1)/var(--lh-tight) var(--font-display);
+--type-h2:var(--fw-bold) var(--fs-h2)/var(--lh-snug) var(--font-display);
+--type-h3:var(--fw-bold) var(--fs-h3)/var(--lh-snug) var(--font-display);
+--type-lead:var(--fw-regular) var(--fs-lead)/var(--lh-body) var(--font-body);
+--type-body:var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-body);
+--type-label:var(--fw-semibold) var(--fs-sm)/1 var(--font-body);
+--type-eyebrow:var(--fw-semibold) var(--fs-eyebrow)/1 var(--font-body);
+}
