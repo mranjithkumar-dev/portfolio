@@ -12,9 +12,9 @@ window.PORTFOLIO = {
     roles: ['Full-Stack Developer', 'AI Application Developer', 'AI Software Developer', 'Generative AI Developer', 'AI Automation Developer', 'Software Developer – AI Integration', 'Associate Software Engineer – AI'],
     tagline: 'I build full-stack web apps with React, Next.js and TypeScript, and I am moving my career into AI application development.',
     resumeUrl: 'Resume.dc.html',
-    location: 'Chennai, Tamil Nadu, India',
+    location: 'Chennai',
     email: 'mranjithkumarbtech.personal@gmail.com',
-    phone: '+91 63816 32309',
+    phone: '',
   },
 
   // Section order + which nav item lights up while each is on screen
@@ -52,7 +52,7 @@ window.PORTFOLIO = {
       "My goal is to build AI-powered web applications that remove repetitive work. Years of analysing workflows, catching defects and automating with Google Apps Script, XML and JSON shaped how I build: understand the process first, then automate it. Today I build full-stack apps with React, Next.js, TypeScript and PostgreSQL, and I integrate LLMs into them.",
     ],
     facts: [
-      { icon: 'map-pin', label: 'Based in', value: 'Chennai, Tamil Nadu' },
+      { icon: 'map-pin', label: 'Based in', value: 'Chennai' },
       { icon: 'briefcase', label: 'Experience', value: '7+ years · VMG' },
       { icon: 'zap', label: 'Career goal', value: 'AI Application Developer' },
       { icon: 'sparkles', label: 'Status', value: 'Open to AI & developer roles' },

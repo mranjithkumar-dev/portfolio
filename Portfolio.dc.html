@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
   <title>Ranjithkumar Murugan · Front-End Developer</title>
-  <meta name="description" content="Portfolio of Ranjithkumar Murugan, a front-end developer from Tamil Nadu building fast, accessible, animated web interfaces with React and Next.js.">
+  <meta name="description" content="Portfolio of Ranjithkumar Murugan, a front-end developer from Chennai building fast, accessible, animated web interfaces with React and Next.js.">
   <meta property="og:title" content="Ranjithkumar Murugan · Front-End Developer">
   <meta property="og:description" content="React and Next.js developer. Projects, skills, experience and contact.">
   <meta property="og:type" content="website">
@@ -853,7 +853,6 @@ class Component extends DCLogic {
       tTouchEnd: (e) => { const dx = e.changedTouches[0].clientX - (this.tx || 0); this.setState((st) => ({ tPause: false, tIdx: Math.abs(dx) < 40 ? st.tIdx : (st.tIdx + (dx < 0 ? 1 : -1) + nT) % nT })); },
       contactRows: [
         { icon: 'mail', label: 'Email', value: D.meta.email, href: 'mailto:' + D.meta.email },
-        { icon: 'phone', label: 'Phone', value: D.meta.phone, href: 'tel:' + String(D.meta.phone || '').replace(/[^\d+]/g, '') },
         { icon: 'map-pin', label: 'Location', value: D.meta.location, href: '#contact' },
       ],
       form: s.form, sentName,
