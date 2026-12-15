@@ -135,7 +135,7 @@ window.PORTFOLIO = {
     { title: 'Master Fullstack TypeScript + React + Next.js 16', issuer: 'LearnzConnect', short: 'TS', date: 'Apr 3, 2026', id: '031a243d-fcd9-4d2e-bca1-0abd189e34fc', url: 'https://learnzconnect.com/certificates/031a243d-fcd9-4d2e-bca1-0abd189e34fc' },
     { title: 'SQL Mastery with MySQL', issuer: 'LearnzConnect', short: 'SQL', date: 'Dec 22, 2025', id: '2b235a3d-ffaf-469b-8ad9-a8f82360074a', url: 'https://learnzconnect.com/certificates/2b235a3d-ffaf-469b-8ad9-a8f82360074a' },
     { title: "Ultimate Beginner's JavaScript Course", issuer: 'LearnzConnect', short: 'JS', date: 'Aug 31, 2025', id: 'a971f055-822e-42de-a1c6-51f7f31b4929', url: 'https://learnzconnect.com/certificates/a971f055-822e-42de-a1c6-51f7f31b4929' },
-    { title: 'Lean Six Sigma Green Belt', issuer: 'Lean Six Sigma', short: 'LSS', date: 'Certified', id: '—', url: '#' },
+    { title: 'Lean Six Sigma Green Belt', issuer: 'Lean Six Sigma', short: 'LSS', date: 'Certified', id: '', url: '#' },
   ],
 
   stats: [

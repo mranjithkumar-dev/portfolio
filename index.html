@@ -42,7 +42,9 @@
     @keyframes pfMenuIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @keyframes pfSpin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+    @keyframes pfPulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  @media (prefers-reduced-motion: reduce) { [style*="pfPulse"] { animation:none !important; } }
+</style>
 </helmet>
 
 <sc-if value="{{ showLoader }}" hint-placeholder-val="{{ false }}">
@@ -262,7 +264,7 @@
                     </sc-for>
                   </div>
                   <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
-                    <x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" size="sm" variant="outline" icon-right="external-link" href="{{ p.demo }}" target="_blank" rel="noreferrer" on-click="{{ p.stop }}" hint-size="120px,34px">Live Demo</x-import>
+                    <sc-if value="{{ p.isLive }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" size="sm" variant="outline" icon-right="external-link" href="{{ p.demo }}" target="_blank" rel="noreferrer" on-click="{{ p.stop }}" hint-size="120px,34px">Live Demo</x-import></sc-if><sc-if value="{{ p.inDev }}" hint-placeholder-val="{{ false }}"><span role="status" aria-label="In development, no live demo yet" style="display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 14px; border-radius:999px; background:rgba(192,77,239,.14); border:1px dashed rgba(192,77,239,.55); font:600 13px/1 var(--font-body); color:var(--lav-100); cursor:default;"><span aria-hidden="true" style="width:7px; height:7px; border-radius:50%; background:var(--magenta-500); animation:pfPulse 1.6s ease-in-out infinite;"></span>In Development</span></sc-if>
                     <x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" size="sm" variant="ghost" icon-left="github" href="{{ p.github }}" target="_blank" rel="noreferrer" on-click="{{ p.stop }}" hint-size="100px,34px">GitHub</x-import>
                   </div>
                 </div>
@@ -392,11 +394,11 @@
                       <dl style="margin:0; display:grid; grid-template-columns:auto 1fr; gap:8px 14px; font:400 14px/1.4 var(--font-body);">
                         <dt style="color:var(--lav-400);">Issuer</dt><dd style="margin:0; color:var(--lav-50);">{{ c.issuer }}</dd>
                         <dt style="color:var(--lav-400);">Issued</dt><dd style="margin:0; color:var(--lav-50);">{{ c.date }}</dd>
-                        <dt style="color:var(--lav-400);">ID</dt><dd style="margin:0; color:var(--lav-50); font-family:var(--font-mono); font-size:13px; word-break:break-all;">{{ c.id }}</dd>
+                        <sc-if value="{{ c.hasId }}" hint-placeholder-val="{{ true }}"><dt style="color:var(--lav-400);">ID</dt><dd style="margin:0; color:var(--lav-50); font-family:var(--font-mono); font-size:13px; word-break:break-all;">{{ c.id }}</dd></sc-if>
                       </dl>
-                      <div style="margin-top:auto;">
+                      <sc-if value="{{ c.hasId }}" hint-placeholder-val="{{ true }}"><div style="margin-top:auto;">
                         <x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" size="sm" icon-right="arrow-up-right" href="{{ c.url }}" target="_blank" rel="noreferrer" tabindex="{{ c.tab }}" on-click="{{ c.stop }}" hint-size="100px,34px">Verify</x-import>
-                      </div>
+                      </div></sc-if><sc-if value="{{ c.noId }}" hint-placeholder-val="{{ false }}"><p style="margin:auto 0 0; font:400 13px/1.5 var(--font-body); color:var(--lav-300);">No certificate ID or online verification details available for this certification.</p></sc-if>
                     </div>
                   </x-import>
                 </div>
@@ -639,7 +641,7 @@
             </sc-for>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;">
-            <x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" icon-right="external-link" href="{{ modal.demo }}" target="_blank" rel="noreferrer" on-click="{{ modal.stop }}" hint-size="140px,44px">Live Demo</x-import>
+            <sc-if value="{{ modal.isLive }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" icon-right="external-link" href="{{ modal.demo }}" target="_blank" rel="noreferrer" on-click="{{ modal.stop }}" hint-size="140px,44px">Live Demo</x-import></sc-if><sc-if value="{{ modal.inDev }}" hint-placeholder-val="{{ false }}"><span role="status" aria-label="In development, no live demo yet" style="display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:999px; background:rgba(192,77,239,.14); border:1px dashed rgba(192,77,239,.55); font:600 14px/1 var(--font-body); color:var(--lav-100); cursor:default;"><span aria-hidden="true" style="width:7px; height:7px; border-radius:50%; background:var(--magenta-500); animation:pfPulse 1.6s ease-in-out infinite;"></span>In Development</span></sc-if>
             <x-import component-from-global-scope="PortfolioDesignSystem_a1073b.Button" variant="outline" icon-left="github" href="{{ modal.github }}" target="_blank" rel="noreferrer" on-click="{{ modal.stop }}" hint-size="130px,44px">GitHub</x-import>
           </div>
         </div>
@@ -803,10 +805,10 @@ class Component extends DCLogic {
         toggle: () => this.setState((st) => ({ openSkill: st.openSkill === k.name ? null : k.name })),
         enter: () => { if (fine) this.setState({ openSkill: k.name }); }, leave: () => { if (fine) this.setState({ openSkill: null }); } };
     });
-    const projects = D.projects.filter((p) => s.projCat === 'All' || p.cat === s.projCat).map((p) => ({ ...p, comp: 'Motion.' + p.anim,
+    const projects = D.projects.filter((p) => s.projCat === 'All' || p.cat === s.projCat).map((p) => ({ ...p, comp: 'Motion.' + p.anim, isLive: !isPlaceholder(p.demo), inDev: isPlaceholder(p.demo),
       open: () => this.openProject(p), openLink: (e) => { e.preventDefault(); e.stopPropagation(); this.openProject(p); }, stop: this.stop(p.demo) }));
     const m = s.modal;
-    const modal = m ? { ...m, comp: 'Motion.' + m.anim, shot1: 'shot-' + m.id + '-1', shot2: 'shot-' + m.id + '-2', stop: this.stop(m.demo) } : { stack: [], features: [] };
+    const modal = m ? { ...m, comp: 'Motion.' + m.anim, isLive: !isPlaceholder(m.demo), inDev: isPlaceholder(m.demo), shot1: 'shot-' + m.id + '-1', shot2: 'shot-' + m.id + '-2', stop: this.stop(m.demo) } : { stack: [], features: [] };
     const experience = D.experience.map((e, i) => {
       const open = !!s.expOpen[i];
       return { ...e, shown: open ? e.points : e.points.slice(0, 2), openStr: String(open), toggleLabel: open ? 'Show less' : `Show ${e.points.length - 2} more`,
@@ -817,7 +819,7 @@ class Component extends DCLogic {
     const certs = D.certifications.map((c, i) => {
       const f = !!s.flipped[i];
       const set = (v) => this.setState((st) => ({ flipped: { ...st.flipped, [i]: v } }));
-      return { ...c, rot: f ? 'rotateY(180deg)' : 'none', flippedStr: String(f), tab: f ? 0 : -1, aria: `${c.title}, ${c.issuer}. Flip for details`,
+      return { ...c, hasId: !!c.id, noId: !c.id, rot: f ? 'rotateY(180deg)' : 'none', flippedStr: String(f), tab: f ? 0 : -1, aria: `${c.title}, ${c.issuer}. Flip for details`,
         toggle: () => set(!this.state.flipped[i]), key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!this.state.flipped[i]); } },
         enter: () => { if (fine) set(true); }, leave: () => { if (fine) set(false); }, stop: this.stop(c.url) };
     });
