@@ -85,19 +85,19 @@ window.PORTFOLIO = {
   projectCategories: ['All', 'Completed', 'In Development'],
   // demo / github links: replace '#' with real URLs when available
   projects: [
-    { id: 'careerpilot', title: 'CareerPilot AI', cat: 'In Development', anim: 'ProjChat', desc: 'AI career assistant with ATS resume tailoring, job application tracking and guided learning tracks.', stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Azure'], demo: '#', github: 'https://github.com/Ranjithkumar-Software-Engineering',
+    { id: 'careerpilot', title: 'CareerPilot AI', cat: 'In Development', anim: 'ProjChat', desc: 'AI career assistant with ATS resume tailoring, job application tracking and guided learning tracks.', stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui', 'Azure'], demo: '#', github: 'https://github.com/mranjithkumar-dev',
       overview: 'An AI career assistant that tailors resumes for applicant tracking systems, tracks job applications and guides learners through structured learning tracks.',
       problem: 'Job seekers juggle resume versions, application spreadsheets and scattered learning. CareerPilot AI puts all three in one AI-assisted workspace.',
       features: ['ATS resume tailoring with AI', 'Job application tracking', 'Guided learning tracks', 'AI English trainer with Tamil explanations'],
       role: 'Solo project: designed all screens and the design system, and building the full-stack app.',
       challenges: 'In development. Designing a consistent design system and reliable AI prompts for resume tailoring.' },
-    { id: 'pubflow', title: 'PubFlow: Team Operations Platform', cat: 'In Development', anim: 'ProjTask', desc: 'Role-based app replacing Google Sheets and Airtable for a 100+ person publishing team, with 5 user roles.', stack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL'], demo: '#', github: 'https://github.com/Ranjithkumar-Software-Engineering',
+    { id: 'pubflow', title: 'PubFlow: Team Operations Platform', cat: 'In Development', anim: 'ProjTask', desc: 'Role-based app replacing Google Sheets and Airtable for a 100+ person publishing team, with 5 user roles.', stack: ['Next.js', 'NestJS', 'Prisma', 'PostgreSQL'], demo: '#', github: 'https://github.com/mranjithkumar-dev',
       overview: 'A team operations platform for a 100+ person publishing team, replacing spreadsheets and Airtable with one role-based app.',
       problem: 'Attendance, leave, rosters and magazine schedules lived across Google Sheets and Airtable, making tracking slow and error-prone.',
       features: ['5 user roles with role-based access', 'Attendance, leave and rosters', 'Magazine schedules and task tracking', 'SOPs, dashboards and alerts'],
       role: 'Solo project: design, full-stack build and database.',
       challenges: 'In development. Modelling roles, schedules and task history in PostgreSQL with Prisma.' },
-    { id: 'portfolio', title: 'Personal Portfolio Website', cat: 'Completed', anim: 'ProjDevfolio', desc: 'Responsive, accessible portfolio with an animated hero, filterable projects and a validated contact form.', stack: ['React', 'JavaScript', 'CSS Animation'], demo: 'https://ranjithkumar.duckdns.org/', github: 'https://github.com/Ranjithkumar-Software-Engineering/portfolio',
+    { id: 'portfolio', title: 'Personal Portfolio Website', cat: 'Completed', anim: 'ProjDevfolio', desc: 'Responsive, accessible portfolio with an animated hero, filterable projects and a validated contact form.', stack: ['React', 'JavaScript', 'CSS Animation'], demo: 'https://ranjithkumar.duckdns.org/', github: 'https://github.com/mranjithkumar-dev/portfolio',
       overview: 'A one-page portfolio with an animated computer screen in the hero, filterable skills and projects, flip-card certifications and a validated contact form.',
       problem: 'Presenting digital publishing experience and full-stack AI development skills in a way recruiters can scan in a minute.',
       features: ['Auto-scrolling hero screen that links to each section', 'Filterable skills and projects', 'Scroll-triggered reveals and timelines', 'Reduced-motion and keyboard support'],
@@ -165,7 +165,7 @@ window.PORTFOLIO = {
   ],
 
   socials: [
-    { icon: 'github', label: 'GitHub', url: 'https://github.com/Ranjithkumar-Software-Engineering' },
+    { icon: 'github', label: 'GitHub', url: 'https://github.com/mranjithkumar-dev' },
     { icon: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/mranjithkumarbtechit/' },
   ],
 };
